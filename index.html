@@ -434,11 +434,16 @@ header[data-khae-header] [data-khae-actions] a:not([data-khae-secondary]) {
   border-color:var(--academy-charcoal)!important;
 }
 header[data-khae-header] [data-khae-brand-sub] { font-size:16px!important; }
+
+.academy-breadcrumbs{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 16px;background:#243038;color:#fff8e9;font-size:16px;text-align:center}
+.academy-support-card{max-width:760px;margin:0 auto;padding:24px 16px;border:1px solid var(--gold);border-radius:7px;background:var(--paper2);color:var(--ink);text-align:center}
+body:has(#vnvEcosystemUtilityDock) #khaemenesHomeUtilityDock{display:none!important}
 </style>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to main content</a>
 
+<nav class="academy-breadcrumbs" aria-label="Breadcrumb"><a href="https://vervenveda.com/">Verve N Veda</a><span aria-hidden="true">›</span><a href="https://vervenveda.com/KhaemenesAcademy_Home.github.io/">Academy Home</a><span aria-hidden="true">›</span><span aria-current="page">Full Academy</span></nav>
 <div class="academy-info-dock" aria-label="Academy information and utilities">
   <div class="shell academy-info-dock-inner">
     <div class="academy-global-tools" data-vnv-global-tools aria-label="Academy global tools"></div>
@@ -602,6 +607,7 @@ header[data-khae-header] [data-khae-brand-sub] { font-size:16px!important; }
     </div>
   </div>
 </section>
+<section class="section paper" aria-labelledby="academySupportTitle"><div class="shell"><div class="academy-support-card"><h2 id="academySupportTitle">Support Free Education</h2><p>Access to learning is free. Contributions are welcome and never required for enrollment.</p><a class="btn primary" href="https://vervenveda.com/#support">Support Free Access</a></div></div></section>
 </main>
 
 <footer>
@@ -652,18 +658,18 @@ document.querySelectorAll(".academy-info-dialog").forEach(dialog=>{
 <script src="./assets/khaemenes-home-personalization.js?v=1.4.1" defer></script>
 <script src="./assets/khaemenes-learning-science.js" defer></script>
 <script src="./assets/khaemenes-account-connection-status.js"></script>
-<script src="./assets/khaemenes-campus-phrases.js" defer></script>
-<script src="./assets/khaemenes-interlingual-core.js" defer></script>
-<script src="./assets/vnv-language.js" defer></script>
-<style id="vnv-home-toolbar-handoff">
-body:has(#vnvEcosystemUtilityDock) #khaemenesHomeUtilityDock{display:none!important}
-</style>
-
-<script src="https://vervenveda.com/assets/vnv-header-autopopulate.js"></script>
-<script>VNV_HEADER.mount({"title":"Khaemenes Academy","subtitle":"Front Desk · Enrollment · Directory · Support","icon":"KA","home":"https://vervenveda.com/","actions":[{"label":"Front Desk","href":"#frontdesk"},{"label":"Schools","href":"#schools"},{"label":"Services","href":"#services"},{"label":"Beta","href":"#beta"},{"label":"Help","href":"#help"}]});</script>
 <script src="https://vervenveda.com/assets/vnv-333-ticker.js"></script>
+<script>window.VNV333Ticker?.mount?.();</script>
 <script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js" data-vnv-ticker-autopopulate></script>
-<script>VNV_TICKER.autoPopulate({label:"Khaemenes Academy Quick Links",max:14});</script>
-<script src="https://vervenveda.com/assets/vnv-ecosystem-toolbar.js?v=20261106-profile-idempotent-104"></script>
+<script>window.VNV_TICKER?.autoPopulate?.({label:"Khaemenes Academy Quick Links",max:14,before:".academy-breadcrumbs"});</script>
+<script src="https://vervenveda.com/assets/vnv-header-autopopulate.js?v=2.2.0"></script>
+<script>window.VNV_HEADER?.mount?.({title:"Khaemenes Academy",subtitle:"Front Desk · Enrollment · Directory · Support",icon:"KA",home:"https://vervenveda.com/",replaceLegacy:false,actions:[]});</script>
+<script>window.KhaemenesClassToolsConfigV1=Object.freeze({id:"academy-full-landing",match:()=>/\/Khaemenes_Academy\.github\.io\/(?:index\.html)?$/i.test(location.pathname),toggleLabel:"Tools",ariaLabel:"Academy front desk tools",tools:[{type:"link",label:"Student",href:"./student/"},{type:"link",label:"Family",href:"./family/"},{type:"link",label:"Teacher",href:"./teacher-admin/"},{type:"link",label:"Adult",href:"./adult/"},{type:"link",label:"Schools",href:"?explore=1#schools"},{type:"link",label:"Offline",href:"./offline/"}]});</script>
+<script src="https://vervenveda.com/assets/khaemenes-campus-phrases.js" defer></script>
+<script src="https://vervenveda.com/assets/khaemenes-interlingual-core.js" defer></script>
+<script src="https://vervenveda.com/Khaemenes_Linguistics.github.io/assets/khaemenes-translator-loader.js?v=1.1.1" defer></script>
+<script src="https://vervenveda.com/assets/vnv-language.js?v=20261124-header-slot" defer></script>
+<script src="https://vervenveda.com/assets/vnv-class-tools-toolbar.js?v=1.6.2" defer></script>
+<script src="https://vervenveda.com/assets/vnv-ecosystem-toolbar.js?v=1.0.11"></script>
 </body>
 </html>

@@ -1,0 +1,3 @@
+# Full Academy CF-01
+
+2026-12-01. Main landing only. Canonical ordered tickers, header 2.2.0, central translator with Linguistics loader, left toolbar 1.6.2, right toolbar 1.0.11, centered breadcrumbs back to welcome gateway, donation card. Existing front desk, account dialogs, public explore flag, academic and personalization scripts preserved. KA badge on Full Academy retains gateway destination. Static checks: {"originalMainRetained":true,"originalAcademicScripts":true,"oneStyle":true,"tools":true,"translator":true,"publicExplorePreserved":true}. Live visual, translation, account routing and offline tests pending.
