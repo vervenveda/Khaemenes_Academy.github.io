@@ -1,7 +1,7 @@
 (function attachKhaemenesLearningContinuation(global){
   "use strict";
 
-  const VERSION="1.1.1";
+  const VERSION="1.1.2";
   const KEY="khaemenes.learning.continuation.v1";
   const ALLOWED_STATUS=new Set(["continue","practice","corrections","mastery","assessment","complete","paused"]);
   const MAX_COURSES_PER_LEARNER=80;
@@ -16,8 +16,7 @@
     return String(value??"").replace(/[\u0000-\u001f\u007f]/g,"").trim().slice(0,max);
   }
   function number(value,min=0,max=100){
-    const n=Number(value);
-    return Number.isFinite(n)?Math.max(min,Math.min(max,n)):null;
+    return typeof value==="number"&&Number.isFinite(value)&&value>=min&&value<=max?value:null;
   }
   function absoluteHref(value){
     const raw=clean(value,500);
@@ -47,17 +46,21 @@
   }
   function normalizeProgress(value){
     const v=value&&typeof value==="object"?value:{};
-    const completed=number(v.completed,0,100000);
-    const total=number(v.total,0,100000);
+    let completed=number(v.completed,0,100000);
+    let total=number(v.total,0,100000);
+    if(!Number.isInteger(completed))completed=null;
+    if(!Number.isInteger(total))total=null;
+    if(completed!==null&&total!==null&&completed>total)completed=null;
     let percent=number(v.percent,0,100);
-    if(percent===null&&completed!==null&&total)percent=Math.round(completed/total*100);
+    if(percent===null&&completed!==null&&total>0)percent=Math.round(completed/total*100);
+    if(completed!==null&&total>0&&percent!==null&&Math.abs(percent-completed/total*100)>1)percent=null;
     return {completed,total,percent};
   }
   function normalizeMastery(value){
     const v=value&&typeof value==="object"?value:{};
     return {
       best:number(v.best,0,100),
-      threshold:number(v.threshold,0,100)??80,
+      threshold:number(v.threshold,0,100),
       mastered:v.mastered===true
     };
   }
@@ -71,7 +74,7 @@
       // Reject malformed values; never turn null into 0 or clamp invalid marks.
       const earned=typeof x?.earned==="number"&&Number.isFinite(x.earned)?x.earned:null;
       const possible=typeof x?.possible==="number"&&Number.isFinite(x.possible)?x.possible:null;
-      if(!id||(kind!=="quiz"&&kind!=="test")||earned===null||possible===null||possible<=0||earned>possible||seen.has(id))continue;
+      if(!id||(kind!=="quiz"&&kind!=="test")||earned===null||possible===null||possible<=0||earned<0||earned>possible||seen.has(id))continue;
       seen.add(id);
       rows.push({id,kind,earned,possible,title:clean(x.title||id,120),gradedAt:clean(x.gradedAt||"",40)});
     }
@@ -95,6 +98,7 @@
     const now=new Date().toISOString();
     return {
       format:"khaemenes-learning-continuation-v1",
+      numericProvenance:"explicit-finite-v1",
       learnerId,
       courseId,
       school:clean(input.school,80),
@@ -174,10 +178,11 @@
   function withFreshness(snapshot){
     const published=Date.parse(snapshot?.updatedAt||"");
     const courseUpdated=scopedCourseUpdatedAt(snapshot);
-    const stale=Number.isFinite(published)&&Number.isFinite(courseUpdated)&&courseUpdated>published+250;
+    const validPublication=typeof snapshot.updatedAt==="string"&&Number.isFinite(published)&&published<=Date.now()+300000;
+    const stale=!validPublication||(Number.isFinite(courseUpdated)&&courseUpdated>published+250);
     return Object.freeze({
       ...snapshot,
-      freshness:stale?"stale":"current",
+      freshness:!validPublication?"unknown":stale?"stale":"current",
       stale,
       courseUpdatedAt:courseUpdated?new Date(courseUpdated).toISOString():null,
       progress:{...snapshot.progress},
