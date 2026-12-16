@@ -3,25 +3,28 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Sovereign Workout Builder — Quantum Edition</title>
+<title>Khaemenes Academy — Workout Builder</title>
 
 <style>
 :root{
-  --bg:#050508;
-  --ink:#f2f2ee;
-  --muted:#9a9aa2;
-  --gold:#d4af37;
-  --gold-soft:rgba(212,175,55,0.2);
-  --panel:#0c0c12;
-  --panel-soft:#11111a;
-  --chip-bg:#11131d;
-  --chip-on:#d4af37;
-  --chip-on-text:#050508;
-  --accent:#5ee0ff;
-  --accent-soft:rgba(94,224,255,0.12);
-  --radius:16px;
-  --shadow:0 26px 70px rgba(0,0,0,0.65);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --bg:#f3efe4;
+  --ink:#2d302e;
+  --muted:#5b615c;
+  --gold:#9a762d;
+  --gold-soft:rgba(154,118,45,0.12);
+  --panel:#fffefa;
+  --panel-soft:#f7f1e6;
+  --chip-bg:#eee7da;
+  --chip-on:#333733;
+  --chip-on-text:#fffefa;
+  --accent:#7f3844;
+  --accent-soft:rgba(127,56,68,0.12);
+  --charcoal:#303431;
+  --cream:#fffefa;
+  --parchment:#f3efe4;
+  --radius:7px;
+  --shadow:0 12px 30px rgba(45,48,46,0.12);
+  font-family:"Brandon Grotesque","Nunito","Avenir Next",Arial,sans-serif;
 }
 
 *{box-sizing:border-box;}
@@ -30,7 +33,7 @@ html,body{
   margin:0;
   padding:0;
   height:100%;
-  background:radial-gradient(circle at top, #111322, var(--bg));
+  background:var(--parchment);
   color:var(--ink);
 }
 
@@ -43,8 +46,8 @@ body{
 /* App shell */
 .app{
   width:100%;
-  max-width:1000px;
-  padding:1.75rem 1.5rem 2.5rem;
+  max-width:1100px;
+  padding:1.2rem 1.25rem 6rem;
 }
 
 /* Header */
@@ -68,11 +71,11 @@ h1{
 .tagline{
   margin:0;
   color:var(--muted);
-  font-size:0.9rem;
+  font-size:1rem;
 }
 
 .seed{
-  font-size:0.78rem;
+  font-size:1rem;
   color:var(--muted);
   text-align:right;
 }
@@ -91,11 +94,11 @@ h1{
   align-items:center;
   gap:0.5rem;
   color:var(--muted);
-  font-size:0.85rem;
+  font-size:1rem;
 }
 
 .control-group label{
-  font-size:0.78rem;
+  font-size:1rem;
   letter-spacing:0.12em;
   text-transform:uppercase;
   color:var(--muted);
@@ -119,7 +122,7 @@ h1{
   border-radius:999px;
   background:var(--chip-bg);
   border:1px solid rgba(255,255,255,0.09);
-  font-size:0.78rem;
+  font-size:1rem;
   cursor:pointer;
   user-select:none;
 }
@@ -169,7 +172,7 @@ h1{
 .panel p{
   margin:0 0 .7rem;
   color:var(--muted);
-  font-size:0.86rem;
+  font-size:1rem;
 }
 
 /* Exercise pool */
@@ -184,7 +187,7 @@ h1{
   border:1px solid rgba(255,255,255,0.08);
   background:var(--panel-soft);
   padding:0.55rem 0.6rem;
-  font-size:0.86rem;
+  font-size:1rem;
   cursor:grab;
   display:flex;
   flex-direction:column;
@@ -203,7 +206,7 @@ h1{
 }
 
 .exercise-meta{
-  font-size:0.72rem;
+  font-size:1rem;
   color:var(--muted);
 }
 
@@ -220,7 +223,7 @@ h1{
 }
 
 .routine-empty{
-  font-size:0.86rem;
+  font-size:1rem;
   color:var(--muted);
   text-align:center;
   padding:1.4rem 0.9rem;
@@ -260,12 +263,12 @@ h1{
 }
 
 .routine-name{
-  font-size:0.9rem;
+  font-size:1rem;
   font-weight:500;
 }
 
 .routine-focus{
-  font-size:0.72rem;
+  font-size:1rem;
   color:var(--muted);
 }
 
@@ -277,7 +280,7 @@ h1{
 }
 
 .routine-controls label{
-  font-size:0.78rem;
+  font-size:1rem;
   color:var(--muted);
 }
 
@@ -288,7 +291,7 @@ h1{
   padding:0.25rem 0.35rem;
   border-radius:6px;
   width:60px;
-  font-size:0.8rem;
+  font-size:1rem;
 }
 
 .routine-actions{
@@ -301,7 +304,7 @@ h1{
 .small-btn{
   border-radius:20px;
   padding:0.3rem 0.6rem;
-  font-size:0.72rem;
+  font-size:1rem;
 }
 
 /* Buttons */
@@ -312,7 +315,7 @@ button{
   padding:0.45rem 0.9rem;
   border-radius:999px;
   cursor:pointer;
-  font-size:0.82rem;
+  font-size:1rem;
   letter-spacing:0.08em;
   text-transform:uppercase;
 }
@@ -341,7 +344,7 @@ button.ghost:hover{
 }
 
 .day-note-label{
-  font-size:0.78rem;
+  font-size:1rem;
   color:var(--muted);
   letter-spacing:0.08em;
   text-transform:uppercase;
@@ -356,7 +359,7 @@ button.ghost:hover{
   border:1px solid rgba(255,255,255,0.16);
   color:var(--ink);
   padding:0.45rem 0.55rem;
-  font-size:0.8rem;
+  font-size:1rem;
   font-family:inherit;
 }
 
@@ -367,7 +370,7 @@ button.ghost:hover{
 /* Session summary + coach */
 .session-summary{
   margin-top:0.6rem;
-  font-size:0.82rem;
+  font-size:1rem;
   color:var(--muted);
 }
 
@@ -382,7 +385,7 @@ button.ghost:hover{
   padding:0.15rem 0.6rem;
   border-radius:999px;
   border:1px solid rgba(255,255,255,0.14);
-  font-size:0.7rem;
+  font-size:1rem;
   letter-spacing:0.12em;
   text-transform:uppercase;
   margin-left:0.35rem;
@@ -391,7 +394,7 @@ button.ghost:hover{
 .coach-line{
   display:block;
   margin-top:0.25rem;
-  font-size:0.78rem;
+  font-size:1rem;
   color:#c4c4ff;
 }
 
@@ -405,7 +408,7 @@ button.ghost:hover{
 }
 
 .progress-meta{
-  font-size:0.78rem;
+  font-size:1rem;
   color:var(--muted);
   text-align:right;
 }
@@ -433,7 +436,7 @@ button.ghost:hover{
   background:rgba(255,255,255,0.02);
   border:1px solid rgba(255,255,255,0.06);
   padding:0.4rem 0.55rem;
-  font-size:0.8rem;
+  font-size:1rem;
   display:flex;
   justify-content:space-between;
   gap:0.5rem;
@@ -450,29 +453,55 @@ button.ghost:hover{
 }
 
 .log-note{
-  font-size:0.72rem;
+  font-size:1rem;
   color:var(--muted);
 }
 
 .log-empty{
-  font-size:0.8rem;
+  font-size:1rem;
   color:var(--muted);
 }
+</style>
+<style id="workout-builder-canonical-overrides">
+body,button,input,textarea,select{font-size:16px}
+.app-header{display:block;text-align:center;background:var(--charcoal);color:var(--cream);border-radius:7px;padding:2rem 1.25rem 1.6rem;margin:0 auto 1rem;box-shadow:var(--shadow)}
+.hero-eyebrow{margin:0 0 .35rem;font-family:Cinzel,Georgia,serif;font-size:33px;line-height:1.15;font-weight:400}
+.app-header h1{margin:0 0 .45rem;font-family:Cinzel,Georgia,serif;font-weight:400;letter-spacing:.02em;text-transform:none;color:var(--cream);font-size:clamp(42px,7vw,66px);line-height:1.05}
+.tagline{margin:0 auto;color:var(--cream);font-size:24px;line-height:1.35;max-width:820px}
+.seed{margin-top:.75rem;font-size:16px;color:#e3ded3;text-align:center}
+.breadcrumbs{display:flex;justify-content:center;flex-wrap:wrap;gap:.4rem;margin:.85rem auto 1.1rem;font-size:16px}
+.breadcrumbs a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}.breadcrumbs span{color:var(--muted)}
+.control-bar{background:var(--cream);border:1px solid #c8c1b3;border-radius:7px;padding:1rem;justify-content:center}
+.control-group,.control-group label,.chip,.exercise-card,.exercise-meta,.routine-empty,.routine-name,.routine-focus,.routine-controls label,.routine-controls input,.small-btn,.day-note-label,#dayNote,.session-summary,.band-label,.coach-line,.progress-meta,.log-item,.log-note,.log-empty{font-size:16px}
+.panel{border-radius:7px;border:1px solid #c8c1b3}.panel h2{font-family:Cinzel,Georgia,serif;font-size:24px;font-weight:400;text-align:center}.panel p{text-align:center;font-size:16px;color:var(--muted)}
+.exercise-card{appearance:none;text-align:left;color:var(--ink);background:var(--panel-soft);border:1px solid #c8c1b3;border-radius:7px;text-transform:none;letter-spacing:0;padding:.7rem}
+.exercise-card:hover,.exercise-card:focus-visible{background:var(--cream);color:var(--ink);border-color:var(--charcoal);outline:3px solid rgba(127,56,68,.22);outline-offset:2px}
+.routine,.routine-item,#dayNote,.progress-panel canvas{border-radius:7px}.routine-item{background:var(--cream);border-color:#c8c1b3}.routine-controls input,#dayNote{background:var(--cream);color:var(--ink);border-color:#aaa295}
+button{border-radius:7px;background:var(--charcoal);border-color:var(--charcoal);color:var(--cream);font-size:16px;letter-spacing:.02em;text-transform:none}
+button:hover,button:focus-visible{background:#454a46;color:var(--cream)}button.ghost{border-color:#777;color:var(--ink);background:var(--cream)}button.ghost:hover{background:#ece7dc;color:var(--ink)}
+.progress-panel canvas{background:#fff}
+.workout-data-tools{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin-top:.8rem}
+.workout-storage-status{margin:.6rem auto 0;text-align:center;font-size:16px;color:var(--muted)}
+.workout-storage-status[data-state="warn"]{color:#7f3844}
+.workout-log-tools{display:flex;gap:.4rem;flex-wrap:wrap;margin-left:auto;align-items:flex-start}
+.workout-log-tools button{padding:.3rem .55rem}
+@media(max-width:700px){.hero-eyebrow{font-size:24px}.tagline{font-size:20px}.app{padding-inline:.75rem}}
 </style>
 </head>
 
 <body data-i18n-no-online>
 <div class="app">
 
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="https://vervenveda.com/">Verve N Veda</a><span>›</span>
+    <a href="https://vervenveda.com/Khaemenes_Academy.github.io/">Khaemenes Academy</a><span>›</span>
+    <span>Health Learning</span><span>›</span><span>Workout Builder</span>
+  </nav>
   <header class="app-header">
-    <div>
-      <h1>Workout Builder</h1>
-      <p class="tagline">No accounts. No audience. Just you versus yesterday.</p>
-    </div>
-    <div class="seed">
-      <div>Quantum session seed:</div>
-      <div id="seedLabel"></div>
-    </div>
+    <p class="hero-eyebrow">Khaemenes Academy</p>
+    <h1>Workout Builder</h1>
+    <p class="tagline">Build, save, revisit, and reflect on a personal movement routine.</p>
+    <div class="seed"><span>Session seed </span><span id="seedLabel"></span></div>
   </header>
 
   <div class="control-bar">
@@ -483,7 +512,7 @@ button.ghost:hover{
     </div>
 
     <div class="control-group">
-      <span style="font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;">Focus</span>
+      <span style="font-size:1rem;letter-spacing:0.12em;text-transform:uppercase;">Focus</span>
       <div class="chip-row">
         <label class="chip on">
           <input type="radio" name="focus" value="balanced" checked>
@@ -889,7 +918,7 @@ button.ghost:hover{
 
     if(!log.length){
       ctx.fillStyle = "#666";
-      ctx.font = "12px system-ui, sans-serif";
+      ctx.font = "16px Nunito, system-ui, sans-serif";
       ctx.fillText("No sessions yet. Save a workout to see your line.", 16, 32);
       progressMetaEl.textContent = "";
       return;
@@ -906,7 +935,7 @@ button.ghost:hover{
     const stepX = count > 1 ? innerW/(count-1) : 0;
 
     // Grid
-    ctx.strokeStyle = "rgba(255,255,255,0.06)";
+    ctx.strokeStyle = "rgba(45,48,46,0.12)";
     ctx.lineWidth = 1;
     ctx.beginPath();
     for(let i=0;i<=4;i++){
@@ -917,7 +946,7 @@ button.ghost:hover{
     ctx.stroke();
 
     // Axes
-    ctx.strokeStyle = "rgba(255,255,255,0.25)";
+    ctx.strokeStyle = "rgba(45,48,46,0.35)";
     ctx.beginPath();
     ctx.moveTo(margin.left, margin.top);
     ctx.lineTo(margin.left, H - margin.bottom);
@@ -926,8 +955,8 @@ button.ghost:hover{
     ctx.stroke();
 
     // Y labels
-    ctx.fillStyle = "rgba(255,255,255,0.6)";
-    ctx.font = "11px system-ui, sans-serif";
+    ctx.fillStyle = "rgba(45,48,46,0.75)";
+    ctx.font = "16px Nunito, system-ui, sans-serif";
     for(let i=0;i<=4;i++){
       const t = i/4;
       const val = Math.round(maxTotal * (1 - t));
@@ -1000,13 +1029,13 @@ button.ghost:hover{
       div.innerHTML = `
         <div class="log-item-main">
           <span>${dateStr} · ${entry.total} reps</span>
-          <span class="delta" style="font-size:0.75rem;">${deltaStr ? deltaStr : ""}</span>
+          <span class="delta" style="font-size:1rem;">${deltaStr ? deltaStr : ""}</span>
           ${coachShort ? `<span class="log-note">Coach: ${coachShort}</span>` : ""}
           ${noteShort ? `<span class="log-note">Note: ${noteShort}</span>` : ""}
         </div>
         <div style="text-align:right;">
           <span class="band-label" style="margin:0;">${band}</span>
-          <div style="font-size:0.72rem;color:var(--muted);margin-top:0.12rem;">
+          <div style="font-size:1rem;color:var(--muted);margin-top:0.12rem;">
             Int ${entry.intensity} · ${entry.focus}
           </div>
         </div>
@@ -1074,6 +1103,7 @@ button.ghost:hover{
   init();
 })();
 </script>
+<script src="./workout-builder-hardening.js?v=1.0.0"></script>
 <script src="../assets/vnv-language.js" defer></script>
 <script src="https://vervenveda.com/assets/vnv-support.js" defer></script>
 <!-- Canonical ticker pair: 333 Network above page AutoPopulate, outside the app shell. -->
@@ -1083,6 +1113,7 @@ button.ghost:hover{
 <!-- Shared Verve N Veda page header and canonical branched hamburger. -->
 <script src="https://vervenveda.com/assets/vnv-header-autopopulate.js" data-vnv-ecosystem-menu="canonical-header"></script>
 <script>VNV_HEADER.mount({title:"Workout Builder",subtitle:"Khaemenes Academy",icon:"KA",home:"https://vervenveda.com/Khaemenes_Academy.github.io/"});</script>
-<script src="https://vervenveda.com/assets/vnv-ecosystem-toolbar.js"></script>
+<script src="https://vervenveda.com/assets/vnv-class-tools-toolbar.js?v=1.6.3" defer></script>
+<script src="https://vervenveda.com/assets/vnv-ecosystem-toolbar.js" defer></script>
 </body>
 </html>

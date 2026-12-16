@@ -1,0 +1,31 @@
+name: Workout Builder Functional Blueprint
+
+on:
+  pull_request:
+    paths:
+      - 'Health_learning/workout_builder_index.html'
+      - 'Health_learning/workout-builder-hardening.js'
+      - 'tests/workout-builder-functional.audit.mjs'
+      - '.github/workflows/workout-builder-functional-audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  workout-builder:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Syntax
+        run: |
+          node --check Health_learning/workout-builder-hardening.js
+          node --check tests/workout-builder-functional.audit.mjs
+      - name: Structural and functional regression
+        run: node tests/workout-builder-functional.audit.mjs
