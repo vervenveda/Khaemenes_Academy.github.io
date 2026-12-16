@@ -480,6 +480,11 @@ body,button,input,textarea,select{font-size:16px}
 button{border-radius:7px;background:var(--charcoal);border-color:var(--charcoal);color:var(--cream);font-size:16px;letter-spacing:.02em;text-transform:none}
 button:hover,button:focus-visible{background:#454a46;color:var(--cream)}button.ghost{border-color:#777;color:var(--ink);background:var(--cream)}button.ghost:hover{background:#ece7dc;color:var(--ink)}
 .progress-panel canvas{background:#fff}
+.workout-data-tools{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin-top:.8rem}
+.workout-storage-status{margin:.6rem auto 0;text-align:center;font-size:16px;color:var(--muted)}
+.workout-storage-status[data-state="warn"]{color:#7f3844}
+.workout-log-tools{display:flex;gap:.4rem;flex-wrap:wrap;margin-left:auto;align-items:flex-start}
+.workout-log-tools button{padding:.3rem .55rem}
 @media(max-width:700px){.hero-eyebrow{font-size:24px}.tagline{font-size:20px}.app{padding-inline:.75rem}}
 </style>
 </head>
@@ -1098,6 +1103,7 @@ button:hover,button:focus-visible{background:#454a46;color:var(--cream)}button.g
   init();
 })();
 </script>
+<script src="./workout-builder-hardening.js?v=1.0.0"></script>
 <script src="../assets/vnv-language.js" defer></script>
 <script src="https://vervenveda.com/assets/vnv-support.js" defer></script>
 <!-- Canonical ticker pair: 333 Network above page AutoPopulate, outside the app shell. -->
