@@ -358,6 +358,7 @@
           </div>
         </div>
       </div>
+      <div id="storageStatus" class="small" role="status" aria-live="polite" style="margin-top:10px"></div>
     </section>
 
     <div class="grid">
@@ -871,7 +872,43 @@
     if(typeof s.timer !== "object" || !s.timer) s.timer = { running:false, remainingSec: 30*60, lastTick: 0 };
     return s;
   }
-  function saveState(){ localStorage.setItem(APP_KEY, JSON.stringify(state)); updateProgressChip(); }
+  let storageAvailable = true;
+  function setStorageStatus(message,warn=false){
+    const el = document.querySelector("#storageStatus");
+    if(!el) return;
+    el.textContent = message;
+    el.style.color = warn ? "#7f3844" : "";
+  }
+  function testStorage(){
+    try{
+      const key=APP_KEY+":__storage_test__";
+      localStorage.setItem(key,"1");
+      if(localStorage.getItem(key)!=="1") throw new Error("readback");
+      localStorage.removeItem(key);
+      storageAvailable=true;
+      setStorageStatus("Local saving is available and verified.");
+      return true;
+    }catch(e){
+      storageAvailable=false;
+      setStorageStatus("Local saving is unavailable. Export your work before leaving this page.",true);
+      return false;
+    }
+  }
+  function saveState(){
+    if(!storageAvailable){ updateProgressChip(); return false; }
+    try{
+      const encoded=JSON.stringify(state);
+      localStorage.setItem(APP_KEY,encoded);
+      if(localStorage.getItem(APP_KEY)!==encoded) throw new Error("write verification failed");
+      updateProgressChip();
+      return true;
+    }catch(e){
+      storageAvailable=false;
+      setStorageStatus("Saving failed. Export your work before leaving this page.",true);
+      updateProgressChip();
+      return false;
+    }
+  }
 
   const state = loadState();
 
@@ -1556,18 +1593,14 @@
     root.appendChild(score);
     renderQuizScore(root, weekIndex);
 
-    const completeRow = el("div",{class:"checkRow"});
-    const cb = el("input",{type:"checkbox"});
-    cb.checked = !!state.weekDone[weekIndex];
-    cb.addEventListener("change", () => {
-      state.weekDone[weekIndex] = cb.checked;
-      saveState();
-      renderWeekList();
-      updateProgressChip();
-    });
-    completeRow.appendChild(cb);
-    completeRow.appendChild(el("div",{class:"note"},["Mark week as completed (manual)"]));
-    root.appendChild(completeRow);
+    const completion = el("div",{class:"scoreBox",id:"completionStatus"});
+    completion.appendChild(el("div",{class:"kicker",html:"Week completion"}));
+    completion.appendChild(el("p",{class:"note"},[
+      state.weekDone[weekIndex]
+        ? "Completed ✓ This week earned at least 80% on the objective quiz."
+        : "Earn at least 80% on the objective quiz to mark this week complete. Essay responses remain reflective and are saved separately."
+    ]));
+    root.appendChild(completion);
 
     return root;
   }
@@ -1597,13 +1630,29 @@
       }
     });
 
+    const pct = total ? Math.round((correct/total)*100) : 0;
+    const passed = total > 0 && pct >= 80;
+    const wasDone = !!state.weekDone[weekIndex];
+    if(passed && !wasDone){
+      state.weekDone[weekIndex] = true;
+      saveState();
+      renderWeekList();
+      updateProgressChip();
+    }
     const score = $("#quizScore");
     if(score){
       score.innerHTML = `
         <div class="kicker">Auto-score (objective only)</div>
-        <p class="note">Score: <strong>${correct}</strong> / <strong>${total}</strong></p>
-        <p class="small muted">Essay items are for reflection and are not auto-graded.</p>
+        <p class="note">Score: <strong>${correct}</strong> / <strong>${total}</strong> (${pct}%)</p>
+        <p class="small muted">Academy pass standard: 80%. Essay items are for reflection and are not auto-graded.</p>
+        <p class="note"><strong>Status:</strong> ${passed ? "PASS ✓ Week completed" : "Not yet — review and retry."}</p>
       `;
+    }
+    const completion = $("#completionStatus");
+    if(completion){
+      completion.querySelector(".note").textContent = passed
+        ? "Completed ✓ This week earned at least 80% on the objective quiz."
+        : "Earn at least 80% on the objective quiz to mark this week complete. Essay responses remain reflective and are saved separately.";
     }
   }
 
@@ -1675,22 +1724,8 @@
 
   // --------- Week completion logic ----------
   function autoComputeWeekDone(){
-    const i = state.selectedWeek;
-    ensureWeekCheckmarks(i);
-    const cm = state.checkmarks[i];
-    const allEx = cm.exercises.every(Boolean);
-    const flow = !!cm.flowDone;
-    // Auto-suggest completion if flow + at least half exercises
-    const half = Math.ceil(cm.exercises.length/2);
-    const exDone = cm.exercises.filter(Boolean).length;
-    if(flow && exDone >= half){
-      // do not force; just nudge:
-      // user can still mark completed via quiz tab, but we can auto-mark if they'd like
-      state.weekDone[i] = true;
-    }else{
-      // keep user's manual state if already true
-      if(!state.weekDone[i]) state.weekDone[i] = false;
-    }
+    // Lesson-flow and exercise checklists are progress signals only.
+    // Course completion is authoritative only when the objective quiz reaches >=80%.
   }
 
   // --------- Progress chip ----------
@@ -1707,10 +1742,20 @@
     $("#printBtn").addEventListener("click", () => window.print());
 
     $("#resetBtn").addEventListener("click", () => {
-      const ok = confirm("Reset all saved data for this portal? This cannot be undone.");
+      const ok = confirm("Reset all saved data for this portal? A recovery backup will download first.");
       if(!ok) return;
+      const data = JSON.stringify(state,null,2);
+      const blob = new Blob([data], {type:"application/json"});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "health-is-wealth-pre-reset.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),1000);
       localStorage.removeItem(APP_KEY);
-      location.reload();
+      setTimeout(()=>location.reload(),250);
     });
 
     $("#exportBtn").addEventListener("click", () => {
@@ -1732,9 +1777,14 @@
       if(!file) return;
       try{
         const text = await file.text();
-        const parsed = normalizeState(JSON.parse(text));
-        localStorage.setItem(APP_KEY, JSON.stringify(parsed));
-        location.reload();
+        const raw = JSON.parse(text);
+        if(!raw || typeof raw!=="object" || Array.isArray(raw)) throw new Error("invalid backup");
+        const parsed = normalizeState(raw);
+        const encoded = JSON.stringify(parsed);
+        localStorage.setItem(APP_KEY, encoded);
+        if(localStorage.getItem(APP_KEY)!==encoded) throw new Error("write verification failed");
+        setStorageStatus("Backup imported and verified.");
+        setTimeout(()=>location.reload(),250);
       }catch(err){
         alert("Import failed. Please choose a valid JSON export from this portal.");
       }finally{
