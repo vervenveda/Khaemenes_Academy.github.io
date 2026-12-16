@@ -1,0 +1,26 @@
+name: Health Is Wealth 6 Week Functional Hardening
+
+on:
+  pull_request:
+    paths:
+      - 'Health_learning/Health_is_wealth_6weeks_index.html'
+      - 'tests/health-six-week-functional.audit.mjs'
+      - '.github/workflows/health-six-week-functional-audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  health-six-week:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Functional and shell regression
+        run: node tests/health-six-week-functional.audit.mjs
