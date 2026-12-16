@@ -236,7 +236,7 @@ body{min-height:100%}
           <div class="sub">A quick wellness knowledge game with instant feedback, replay, and local score history.</div>
         </div>
         <div class="chips">
-          <div class="chip info">Score: <strong id="scoreChip">0</strong>/20</div>
+          <div class="chip info">Score: <strong id="scoreChip">0</strong>/<span id="totalChip">20</span></div>
           <div class="chip warn">Best: <strong id="bestChip">—</strong></div>
         </div>
       </div>
@@ -253,7 +253,7 @@ body{min-height:100%}
   "use strict";
 
   // ✅ Set your portal page URL here:
-  const PORTAL_URL = "https://www.khaemenesacademy.org/health-is-wealth";
+  const PORTAL_URL = "https://vervenveda.com/Khaemenes_Academy.github.io/Health_learning/Health_is_wealth_6weeks_index.html";
 
   const KEY = "health_is_wealth_trivia_v1";
 
@@ -353,24 +353,81 @@ body{min-height:100%}
     return a;
   }
 
-  function loadBest(){
-    try{
-      const raw = localStorage.getItem(KEY);
-      if(!raw) return null;
-      const parsed = JSON.parse(raw);
-      if(typeof parsed.best === "number") return parsed.best;
-      return null;
-    }catch(e){ return null; }
+  let storageAvailable = true;
+
+  function setStorageStatus(message,warn=false){
+    const el = $("#storageStatus");
+    if(!el) return;
+    el.textContent = message;
+    el.style.color = warn ? "#7f3844" : "";
   }
 
-  function saveBest(best){
+  function testStorage(){
     try{
-      localStorage.setItem(KEY, JSON.stringify({best, savedAt: Date.now()}));
-    }catch(e){}
+      const key = KEY + ":__storage_test__";
+      localStorage.setItem(key,"1");
+      if(localStorage.getItem(key)!=="1") throw new Error("readback");
+      localStorage.removeItem(key);
+      storageAvailable = true;
+      setStorageStatus("Local score saving is available and verified.");
+      return true;
+    }catch(e){
+      storageAvailable = false;
+      setStorageStatus("Local score saving is unavailable on this device.",true);
+      return false;
+    }
+  }
+
+  function loadRecord(){
+    try{
+      const raw = localStorage.getItem(KEY);
+      if(!raw) return {best:null,attempts:[]};
+      const parsed = JSON.parse(raw);
+      return {
+        best: typeof parsed.best === "number" ? parsed.best : null,
+        attempts: Array.isArray(parsed.attempts) ? parsed.attempts.slice(-25) : []
+      };
+    }catch(e){
+      return {best:null,attempts:[]};
+    }
+  }
+
+  function saveRecord(record){
+    if(!storageAvailable) return false;
+    try{
+      const encoded = JSON.stringify(record);
+      localStorage.setItem(KEY, encoded);
+      if(localStorage.getItem(KEY)!==encoded) throw new Error("write verification failed");
+      return true;
+    }catch(e){
+      storageAvailable = false;
+      setStorageStatus("Score saving failed on this device.",true);
+      return false;
+    }
+  }
+
+  function loadBest(){
+    return loadRecord().best;
+  }
+
+  function saveAttempt(score,total){
+    const record = loadRecord();
+    record.best = record.best == null ? score : Math.max(record.best,score);
+    record.attempts.push({
+      score,
+      total,
+      pct: Math.round((score/Math.max(1,total))*100),
+      at: new Date().toISOString()
+    });
+    record.attempts = record.attempts.slice(-25);
+    saveRecord(record);
+    return record;
   }
 
   function setChips(){
     $("#scoreChip").textContent = String(state.score);
+    const totalChip = $("#totalChip");
+    if(totalChip) totalChip.textContent = String(QUESTIONS.length);
     $("#bestChip").textContent = (state.best == null) ? "—" : String(state.best);
   }
 
@@ -393,7 +450,7 @@ body{min-height:100%}
       <div class="qWrap">
         <div class="qMeta">
           <div class="k"><strong>How it works</strong></div>
-          <div class="p">20 questions • instant feedback</div>
+          <div class="p">${QUESTIONS.length} questions • instant feedback</div>
         </div>
         <p class="qText">Ready to test your wellness basics? Finish the trivia, then jump into the full <strong>6-Week Health is Wealth Portal</strong>.</p>
 
@@ -435,7 +492,7 @@ body{min-height:100%}
       <div class="qWrap" role="group" aria-label="Trivia question">
         <div class="qMeta">
           <div class="k">Question</div>
-          <div class="p">${state.i+1} / 20</div>
+          <div class="p">${state.i+1} / ${QUESTIONS.length}</div>
         </div>
 
         <p class="qText">${escapeHtml(q.q)}</p>
@@ -458,7 +515,7 @@ body{min-height:100%}
     ansBtns.forEach(b => b.addEventListener("click", () => chooseAnswer(b, q, ansBtns)));
 
     $("#nextBtn").addEventListener("click", () => {
-      if(state.i < 19){
+      if(state.i < QUESTIONS.length-1){
         state.i++;
         renderQuestion();
       } else {
@@ -513,18 +570,18 @@ body{min-height:100%}
   }
 
   function renderResults(){
-    // save best
-    if(state.best == null || state.score > state.best){
-      state.best = state.score;
-      saveBest(state.best);
-    }
+    const total = QUESTIONS.length;
+    const pct = Math.round((state.score/Math.max(1,total))*100);
+    const passed = pct >= 80;
+    const record = saveAttempt(state.score,total);
+    state.best = record.best;
     setChips();
 
     const msg =
-      state.score >= 18 ? "Elite wellness basics. Now make it real with the 6-week plan." :
-      state.score >= 14 ? "Strong foundation. The portal will turn this into habits." :
-      state.score >= 10 ? "Good start. The portal will help you build consistency." :
-                          "Perfect place to begin. The portal makes it simple and gentle.";
+      pct >= 90 ? "Excellent wellness foundation. Keep applying the habits you know." :
+      pct >= 80 ? "Strong foundation. You reached the Academy 80% benchmark." :
+      pct >= 60 ? "Good start. Review the explanations and try another round." :
+                  "A useful starting point. Replay after reviewing the explanations.";
 
     screen(`
       <div class="qWrap">
@@ -533,7 +590,8 @@ body{min-height:100%}
           <div class="p">Final Score</div>
         </div>
 
-        <p class="qText">You scored <strong>${state.score}</strong> / <strong>20</strong>.</p>
+        <p class="qText">You scored <strong>${state.score}</strong> / <strong>${total}</strong> (${pct}%).</p>
+        <p class="qText"><strong>Status:</strong> ${passed ? "PASS ✓" : "Practice round — 80% is the benchmark."}</p>
         <p style="margin:0; font-size:20px; color: rgba(243,244,246,0.88); line-height:1.45;">${escapeHtml(msg)}</p>
 
         <div class="btnRow" style="margin-top:14px">
@@ -542,6 +600,7 @@ body{min-height:100%}
         </div>
 
         <div class="hr"></div>
+        <p class="qText">Attempts saved on this device: <strong>${record.attempts.length}</strong> · Best: <strong>${record.best ?? "—"}</strong>/${total}</p>
 
         <p style="margin:0; font-size:18px; color: rgba(243,244,246,0.80); line-height:1.45;">
           Next best step: pick <strong>one small habit</strong> and repeat it for 7 days.
@@ -559,6 +618,7 @@ body{min-height:100%}
   }
 
   // init
+  testStorage();
   renderHome();
 })();
 </script>
