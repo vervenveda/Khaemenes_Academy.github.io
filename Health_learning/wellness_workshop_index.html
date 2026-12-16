@@ -257,9 +257,9 @@ html,body{height:auto;min-height:100%;background:#f3eee5;color:#202724;font:400 
 .wellness-app .shell{background:#fffdf8;border:1px solid #d3c4ac;box-shadow:0 12px 35px rgba(21,41,31,.12);border-radius:7px;overflow:hidden}
 .wellness-app > .shell > header{padding:28px clamp(19px,3vw,36px);background:linear-gradient(125deg,#213b32,#315046);border-bottom:3px solid #b9975f;color:#fff8e9}
 .wellness-app .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px;align-items:center}
-.wellness-app .wellness-eyebrow{margin:0 0 6px;color:#e9d4af;font:400 clamp(19px,2.2vw,27px)/1.35 Cinzel,Georgia,serif}
-.wellness-app h1{font:400 clamp(36px,4.4vw,62px)/1.15 Cinzel,Georgia,serif;margin:0;color:#fff8e9}
-.wellness-app .sub{font-size:18px;line-height:1.6;max-width:720px;margin:10px 0 0;color:#f0e8d8}
+.wellness-app .wellness-eyebrow{margin:0 0 6px;color:#e9d4af;font:400 33px/1.2 Cinzel,Georgia,serif}
+.wellness-app h1{font:400 clamp(48px,6vw,66px)/1.08 Cinzel,Georgia,serif;margin:0;color:#fff8e9}
+.wellness-app .sub{font-size:24px;line-height:1.45;max-width:820px;margin:10px 0 0;color:#f0e8d8}
 .wellness-app .pillrow{max-width:360px;justify-content:flex-end}
 .wellness-app .pill{font-size:16px;background:rgba(255,248,233,.1);color:#fff8e9;border:1px solid #70887c;border-radius:7px}
 .wellness-app .pill strong{color:#fff8e9;font-weight:444}
@@ -324,16 +324,28 @@ html,body{height:auto;min-height:100%;background:#f3eee5;color:#202724;font:400 
 @media(max-width:500px){.wellness-app > .shell > header{padding:22px 17px}.wellness-app .sub{font-size:16px}.wellness-app .lesson-tabs{gap:5px}.wellness-app .lesson-tab{padding:8px 5px}.wellness-app .row .btn{flex:1 1 120px}}
 @media print{.wellness-app{width:100%;margin:0}.wellness-app .body{display:block;height:auto;min-height:0;overflow:visible}.wellness-app .side,.wellness-app .lesson-tabs,.wellness-app .pillrow{display:none!important}.wellness-app .main{height:auto;overflow:visible}.wellness-app .lesson-panel[hidden]{display:block!important}}
 </style>
+<style id="wellness-shell-final">
+.wellness-breadcrumbs{display:flex;justify-content:center;flex-wrap:wrap;gap:.4rem;width:min(1260px,calc(100% - 32px));margin:18px auto 0;font:400 16px/1.4 "Brandon Grotesque",Nunito,Arial,sans-serif;color:#4b5d52}
+.wellness-breadcrumbs a{color:#294b3c;text-decoration:underline;text-underline-offset:3px}
+.wellness-app :is(.pill,.meta,.muted,.help,.tiny,.label,.weekbtn,.badge,.navtab,button,input,select,textarea,td,th){font-size:16px}
+.wellness-app :is(.sidecard,.kv,.week-picker,.weekbtn,.card,.q,.choice,.result,input,select,textarea,.btn,.navtab,.pill){border-radius:7px}
+@media(max-width:600px){.wellness-app .wellness-eyebrow{font-size:24px}.wellness-app .sub{font-size:20px}.wellness-breadcrumbs{width:min(100% - 22px,750px)}}
+</style>
 </head>
 <body data-i18n-no-online>
+  <nav class="wellness-breadcrumbs" aria-label="Breadcrumb">
+    <a href="https://vervenveda.com/">Verve N Veda</a><span>›</span>
+    <a href="https://vervenveda.com/Khaemenes_Academy.github.io/">Khaemenes Academy</a><span>›</span>
+    <span>Health Learning</span><span>›</span><span>Wellness Workshop</span>
+  </nav>
   <div class="app wellness-app">
     <div class="shell">
       <header>
         <div class="top">
           <div>
-            <p class="wellness-eyebrow">Khaemenes Academy · Continuing Education</p>
-            <h1>Health Is Wealth</h1>
-            <div class="sub">12-week Wellness Workshop · Guided lessons, practical tools, and progress saved privately on your device.</div>
+            <p class="wellness-eyebrow">Khaemenes Academy</p>
+            <h1>Wellness Workshop</h1>
+            <div class="sub">Health Is Wealth · 12 weeks of guided lessons, practical tools, reflection, and private progress tracking.</div>
           </div>
           <div class="pillrow">
             <div class="pill"><strong>12 Weeks</strong> Free</div>
@@ -1875,6 +1887,7 @@ $("resetBtn").addEventListener("click", ()=>{
 })();
 </script>
 <script src="../assets/vnv-language.js" defer></script>
+<script src="https://vervenveda.com/assets/vnv-support.js" defer></script>
 <!-- Canonical ticker pair: 333 Network above page AutoPopulate, outside the app shell. -->
 <script src="https://vervenveda.com/assets/vnv-333-ticker.js"></script>
 <script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js"></script>
@@ -1882,6 +1895,7 @@ $("resetBtn").addEventListener("click", ()=>{
 <!-- Shared Verve N Veda page header and canonical branched hamburger. -->
 <script src="https://vervenveda.com/assets/vnv-header-autopopulate.js"></script>
 <script>VNV_HEADER.mount({title:"Wellness Workshop",subtitle:"Khaemenes Academy",icon:"KA",home:"https://vervenveda.com/Khaemenes_Academy.github.io/"});</script>
-<script src="https://vervenveda.com/assets/vnv-ecosystem-toolbar.js"></script>
+<script src="https://vervenveda.com/assets/vnv-class-tools-toolbar.js?v=1.6.3" defer></script>
+<script src="https://vervenveda.com/assets/vnv-ecosystem-toolbar.js" defer></script>
 </body>
 </html>
