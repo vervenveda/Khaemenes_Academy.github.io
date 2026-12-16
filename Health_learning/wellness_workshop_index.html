@@ -363,6 +363,7 @@ html,body{height:auto;min-height:100%;background:#f3eee5;color:#202724;font:400 
           <div class="sidecard">
             <h3>Your Progress</h3>
             <div class="meta" id="progressMeta"></div>
+            <div class="meta" id="storageStatus" role="status" aria-live="polite" style="margin-top:8px"></div>
             <div class="tinyrow">
               <div class="kv">
                 <div class="k">Weeks done</div>
@@ -409,16 +410,54 @@ html,body{height:auto;min-height:100%;background:#f3eee5;color:#202724;font:400 
    ========================= */
 const LS = "kha_wellness_ongoing_v1";
 const $ = (id)=>document.getElementById(id);
+let storageAvailable = true;
 
+function setStorageStatus(message, warn=false){
+  const el = $("storageStatus");
+  if(!el) return;
+  el.textContent = message;
+  el.style.color = warn ? "#7f3844" : "";
+}
+function testStorage(){
+  try{
+    const key = LS + ":__storage_test__";
+    localStorage.setItem(key, "1");
+    if(localStorage.getItem(key) !== "1") throw new Error("readback");
+    localStorage.removeItem(key);
+    storageAvailable = true;
+    setStorageStatus("Local saving is available and verified.");
+    return true;
+  }catch(e){
+    storageAvailable = false;
+    setStorageStatus("Local saving is unavailable. Download a backup before leaving this page.", true);
+    return false;
+  }
+}
 function lsGet(key, fallback){
+  if(!storageAvailable) return fallback;
   try{
     const raw = localStorage.getItem(LS + ":" + key);
     if(raw === null || raw === undefined) return fallback;
     return JSON.parse(raw);
-  }catch(e){ return fallback; }
+  }catch(e){
+    setStorageStatus("A saved workshop record could not be read. You can restore from a backup.", true);
+    return fallback;
+  }
 }
 function lsSet(key, value){
-  localStorage.setItem(LS + ":" + key, JSON.stringify(value));
+  if(!storageAvailable) return false;
+  try{
+    const storageKey = LS + ":" + key;
+    const encoded = JSON.stringify(value);
+    localStorage.setItem(storageKey, encoded);
+    const verified = localStorage.getItem(storageKey);
+    if(verified !== encoded) throw new Error("write verification failed");
+    return true;
+  }catch(e){
+    storageAvailable = false;
+    setStorageStatus("Saving failed. Download a backup before leaving this page.", true);
+    return false;
+  }
 }
 function todayISO(){
   const d = new Date();
@@ -1233,8 +1272,8 @@ function gradeQuiz(quiz, answers){
   });
 
   const pct = autoTotal ? (autoCorrect/autoTotal) : 0;
-  // pass rule: >= 75% on auto-scored + short answers meet minimum
-  const passed = (pct >= 0.75) && shortOk;
+  // Academy pass rule: >= 80% on auto-scored items + short answers meet minimum.
+  const passed = (pct >= 0.80) && shortOk;
 
   return {
     score:autoCorrect,
@@ -1566,22 +1605,16 @@ function renderTools(view){
     <div class="row" style="margin-top:10px">
       <button class="btn tight" id="ex_btn">Download Backup</button>
       <button class="btn secondary tight" id="ex_copy">Copy Backup JSON</button>
+      <button class="btn secondary tight" id="im_btn">Import Backup</button>
+      <input id="im_file" type="file" accept="application/json,.json" hidden />
     </div>
-    <div class="help">Tip: If you switch devices, you can paste this data into a developer (or ask me to add an Import button).</div>
+    <div class="help">Use a backup to move this workshop between devices or recover progress after a reset.</div>
     <textarea id="ex_area" style="margin-top:10px" readonly></textarea>
   `;
   view.appendChild(c5);
 
   $("ex_btn").onclick = ()=>{
-    const blob = new Blob([makeBackupJSON()], {type:"application/json"});
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `khaemenes_wellness_backup_${todayISO()}.json`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(()=>URL.revokeObjectURL(url), 1500);
+    downloadBackup(`khaemenes_wellness_backup_${todayISO()}.json`);
     toast("Backup downloaded.");
   };
   $("ex_copy").onclick = async ()=>{
@@ -1593,6 +1626,13 @@ function renderTools(view){
     }catch(e){
       toast("Copied into the box (clipboard permission may be blocked).");
     }
+  };
+  $("im_btn").onclick = ()=>$("im_file").click();
+  $("im_file").onchange = async ()=>{
+    const file = $("im_file").files && $("im_file").files[0];
+    if(!file) return;
+    await importBackupFile(file);
+    $("im_file").value = "";
   };
   $("ex_area").value = makeBackupJSON();
 
@@ -1645,6 +1685,69 @@ function makeBackupJSON(){
     calorieLog: state.calorieLog
   };
   return JSON.stringify(data, null, 2);
+}
+
+function downloadBackup(filename){
+  const blob = new Blob([makeBackupJSON()], {type:"application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename || `khaemenes_wellness_backup_${todayISO()}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 1500);
+}
+
+function validateBackupData(input){
+  if(!input || typeof input !== "object" || Array.isArray(input)) throw new Error("Backup must be a JSON object.");
+  if(Number(input.version) !== 1) throw new Error("Unsupported Wellness Workshop backup version.");
+
+  const done = Array.isArray(input.done) ? input.done.slice(0,12).map(Boolean) : [];
+  while(done.length < 12) done.push(false);
+
+  const quizAttempts = input.quizAttempts && typeof input.quizAttempts === "object" && !Array.isArray(input.quizAttempts)
+    ? input.quizAttempts : {};
+  const habits = input.habits && typeof input.habits === "object" && !Array.isArray(input.habits)
+    ? input.habits : {};
+
+  return {
+    week: clamp(Number(input.week)||1,1,12),
+    done,
+    quizAttempts,
+    checkins: Array.isArray(input.checkins) ? input.checkins.slice(0,365) : [],
+    habits,
+    dietPlans: Array.isArray(input.dietPlans) ? input.dietPlans.slice(0,120) : [],
+    calorieLog: Array.isArray(input.calorieLog) ? input.calorieLog.slice(0,500) : []
+  };
+}
+
+function restoreBackupData(data){
+  const clean = validateBackupData(data);
+  if(!storageAvailable) throw new Error("Local storage is unavailable on this device.");
+
+  if(!lsSet("week", clean.week)) throw new Error("Could not save restored week.");
+  if(!lsSet("quizAttempts", clean.quizAttempts)) throw new Error("Could not save restored quiz attempts.");
+  if(!lsSet("checkins", clean.checkins)) throw new Error("Could not save restored check-ins.");
+  if(!lsSet("habits", clean.habits)) throw new Error("Could not save restored habits.");
+  if(!lsSet("dietPlans", clean.dietPlans)) throw new Error("Could not save restored diet plans.");
+  if(!lsSet("calorieLog", clean.calorieLog)) throw new Error("Could not save restored calorie log.");
+  clean.done.forEach((value,index)=>lsSet("done_"+(index+1), value));
+  return clean;
+}
+
+async function importBackupFile(file){
+  try{
+    const text = await file.text();
+    const parsed = JSON.parse(text);
+    const clean = restoreBackupData(parsed);
+    setStorageStatus(`Backup restored: ${clean.done.filter(Boolean).length}/12 weeks complete.`);
+    toast("Backup restored. Reloading workshop.");
+    setTimeout(()=>location.reload(),250);
+  }catch(e){
+    setStorageStatus(e.message || "Backup could not be restored.", true);
+    toast("Backup could not be restored.");
+  }
 }
 
 /* =========================
@@ -1745,8 +1848,8 @@ function renderAbout(view){
    Reset
    ========================= */
 $("resetBtn").addEventListener("click", ()=>{
-  if(!confirm("Reset all Wellness Workshop progress on this device?")) return;
-  // wipe keys by scanning localStorage
+  if(!confirm("Reset all Wellness Workshop progress on this device? A recovery backup will download first.")) return;
+  downloadBackup(`khaemenes_wellness_pre_reset_${todayISO()}.json`);
   const keys = [];
   for(let i=0;i<localStorage.length;i++){
     const k = localStorage.key(i);
@@ -1760,6 +1863,7 @@ $("resetBtn").addEventListener("click", ()=>{
    Boot
    ========================= */
 (function init(){
+  testStorage();
   const picker=$("weekPicker");
   if(picker&&window.matchMedia)picker.open=window.matchMedia("(min-width:861px)").matches;
   // clamp week
