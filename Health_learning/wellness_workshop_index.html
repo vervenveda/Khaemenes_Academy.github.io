@@ -53,7 +53,7 @@
       background:rgba(15,23,42,0.5);
       border:1px solid rgba(255,255,255,0.10);
       color:rgba(238,242,255,0.9);
-      font-size:0.92rem;
+      font-size:1rem;
     }
     .pill strong{color:var(--ink)}
     .btn{
@@ -88,8 +88,8 @@
       border-bottom:1px solid rgba(255,255,255,0.10);
     }
     .posture .title{font-weight:850;letter-spacing:0.02em}
-    .posture .text{margin-top:6px;color:rgba(238,242,255,0.82);line-height:1.45;font-size:0.98rem}
-    .posture .tiny{margin-top:8px;color:rgba(167,176,194,0.92);font-size:0.92rem;line-height:1.35}
+    .posture .text{margin-top:6px;color:rgba(238,242,255,0.82);line-height:1.45;font-size:1rem}
+    .posture .tiny{margin-top:8px;color:rgba(167,176,194,0.92);font-size:1rem;line-height:1.35}
 
     /* Layout */
     .body{
@@ -139,9 +139,9 @@
     .weekbtn.active{border-color:rgba(125,211,252,0.9);box-shadow:0 0 0 4px var(--ring)}
     .weekbtn .left{display:flex;flex-direction:column;gap:2px}
     .weekbtn .wtitle{font-weight:850}
-    .weekbtn .wsub{color:rgba(167,176,194,0.95);font-size:0.92rem}
+    .weekbtn .wsub{color:rgba(167,176,194,0.95);font-size:1rem}
     .badge{
-      font-size:0.82rem;
+      font-size:1rem;
       padding:6px 10px;border-radius:999px;
       border:1px solid rgba(255,255,255,0.12);
       background:rgba(15,23,42,0.42);
@@ -161,7 +161,7 @@
       padding:12px;
     }
     .sidecard h3{margin:0 0 8px;font-size:1.03rem}
-    .meta{color:rgba(167,176,194,0.95);font-size:0.95rem;line-height:1.4}
+    .meta{color:rgba(167,176,194,0.95);font-size:1rem;line-height:1.4}
     .tinyrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
     .kv{
       border:1px solid rgba(255,255,255,0.12);
@@ -170,7 +170,7 @@
       padding:10px 12px;
       min-width: 135px;
     }
-    .kv .k{color:rgba(167,176,194,0.95);font-size:0.9rem}
+    .kv .k{color:rgba(167,176,194,0.95);font-size:1rem}
     .kv .v{font-weight:900;font-size:1.1rem;margin-top:2px}
 
     /* Main content */
@@ -210,7 +210,7 @@
     .row > *{flex:1}
     .row .tight{flex:0 0 auto}
     .label{font-weight:850;margin-bottom:6px}
-    .help{font-size:0.92rem;color:rgba(167,176,194,0.95);margin-top:6px;line-height:1.35}
+    .help{font-size:1rem;color:rgba(167,176,194,0.95);margin-top:6px;line-height:1.35}
 
     /* Quiz */
     .q{padding:12px;border-radius:14px;border:1px solid rgba(255,255,255,0.10);background:rgba(2,6,23,0.30);margin-top:10px}
@@ -235,7 +235,7 @@
 
     /* Table */
     table{width:99%;border-collapse:separate;border-spacing:0 8px}
-    th{color:rgba(167,176,194,0.95);font-size:0.92rem;text-align:left;padding:0 8px}
+    th{color:rgba(167,176,194,0.95);font-size:1rem;text-align:left;padding:0 8px}
     td{padding:10px 8px;background:rgba(2,6,23,0.32);border:1px solid rgba(255,255,255,0.10)}
     td:first-child{border-radius:12px 0 0 12px}
     td:last-child{border-radius:0 12px 12px 0}
@@ -245,10 +245,10 @@
       border-top:1px solid rgba(255,255,255,0.08);
       background:rgba(2,6,23,0.40);
       color:rgba(167,176,194,0.95);
-      font-size:0.95rem;
+      font-size:1rem;
       display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;
     }
-    .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:0.92rem}
+    .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:1rem}
   </style>
 
 <style id="wellness-compact-canonical-studio">
@@ -1868,7 +1868,7 @@ $("resetBtn").addEventListener("click", ()=>{
     if(k && k.startsWith(LS+":")) keys.push(k);
   }
   keys.forEach(k=>localStorage.removeItem(k));
-  location.reload();
+  setTimeout(()=>location.reload(),250);
 });
 
 /* =========================
