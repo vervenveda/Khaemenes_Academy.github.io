@@ -1,0 +1,26 @@
+name: Wellness Workshop Functional Hardening
+
+on:
+  pull_request:
+    paths:
+      - 'Health_learning/wellness_workshop_index.html'
+      - 'tests/wellness-workshop-functional.audit.mjs'
+      - '.github/workflows/wellness-workshop-functional-audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  wellness-workshop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Functional and shell regression
+        run: node tests/wellness-workshop-functional.audit.mjs
