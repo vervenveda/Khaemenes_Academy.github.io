@@ -1,0 +1,26 @@
+name: Health Trivia Functional Hardening
+
+on:
+  pull_request:
+    paths:
+      - 'Health_learning/Trivia_Health_index.html'
+      - 'tests/health-trivia-functional.audit.mjs'
+      - '.github/workflows/health-trivia-functional-audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  health-trivia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Functional and shell regression
+        run: node tests/health-trivia-functional.audit.mjs
