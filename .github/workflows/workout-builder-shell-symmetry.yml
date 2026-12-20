@@ -1,0 +1,26 @@
+name: Workout Builder Shell Symmetry
+
+on:
+  pull_request:
+    paths:
+      - 'Health_learning/workout_builder_index.html'
+      - 'tests/workout-builder-shell-symmetry.audit.mjs'
+      - '.github/workflows/workout-builder-shell-symmetry.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  shell-symmetry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify Workout Builder shell order and symmetry
+        run: node tests/workout-builder-shell-symmetry.audit.mjs
