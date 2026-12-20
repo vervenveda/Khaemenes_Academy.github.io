@@ -471,7 +471,21 @@ body,button,input,textarea,select{font-size:16px}
 .seed{margin-top:.75rem;font-size:16px;color:#e3ded3;text-align:center}
 .breadcrumbs{display:flex;justify-content:center;flex-wrap:wrap;gap:.4rem;margin:.85rem auto 1.1rem;font-size:16px}
 .breadcrumbs a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}.breadcrumbs span{color:var(--muted)}
-.control-bar{background:var(--cream);border:1px solid #c8c1b3;border-radius:7px;padding:1rem;justify-content:center}
+.control-bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr);gap:1rem;background:var(--cream);border:1px solid #c8c1b3;border-radius:7px;padding:1rem;align-items:center}
+.control-bar>.control-group{justify-content:center;min-width:0}
+.control-bar>.control-group:last-child{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.control-bar>.control-group:last-child button{width:100%}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:stretch}
+.grid>.panel{height:100%;display:flex;flex-direction:column}
+.exercise-pool{grid-template-columns:repeat(3,minmax(0,1fr))}
+.routine{flex:1}
+.routine-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.routine-actions button{width:100%}
+.workout-data-tools{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem!important}
+.workout-data-tools button{width:100%}
+.progress-panel{margin-top:0}
+@media(max-width:820px){.control-bar{grid-template-columns:1fr}.control-bar>.control-group:last-child{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}}
+@media(max-width:560px){.exercise-pool{grid-template-columns:repeat(2,minmax(0,1fr))}.routine-actions,.workout-data-tools,.control-bar>.control-group:last-child{grid-template-columns:1fr}}
 .control-group,.control-group label,.chip,.exercise-card,.exercise-meta,.routine-empty,.routine-name,.routine-focus,.routine-controls label,.routine-controls input,.small-btn,.day-note-label,#dayNote,.session-summary,.band-label,.coach-line,.progress-meta,.log-item,.log-note,.log-empty{font-size:16px}
 .panel{border-radius:7px;border:1px solid #c8c1b3}.panel h2{font-family:Cinzel,Georgia,serif;font-size:24px;font-weight:400;text-align:center}.panel p{text-align:center;font-size:16px;color:var(--muted)}
 .exercise-card{appearance:none;text-align:left;color:var(--ink);background:var(--panel-soft);border:1px solid #c8c1b3;border-radius:7px;text-transform:none;letter-spacing:0;padding:.7rem}
@@ -1108,15 +1122,14 @@ body>.app,.app,.wellness-app{margin-left:auto!important;margin-right:auto!import
 })();
 </script>
 <script src="./workout-builder-hardening.js?v=1.0.0"></script>
-<script src="../assets/vnv-language.js" defer></script>
-<script src="https://vervenveda.com/assets/vnv-support.js" defer></script>
-<!-- Canonical ticker pair: 333 Network above page AutoPopulate, outside the app shell. -->
+<!-- Canonical shell order: 333 ticker → page ticker → official header → embedded translator. -->
 <script src="https://vervenveda.com/assets/vnv-333-ticker.js"></script>
 <script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js"></script>
 <script>if(window.VNV_TICKER?.autoPopulate){const links=[{"label":"Exercise Builder","href":"#exercisePool"},{"label":"Session Log","href":"#sessionLog"},{"label":"Wellness Workshop","href":"https://vervenveda.com/Khaemenes_Academy.github.io/Health_learning/wellness_workshop_index.html"},{"label":"Health Is Wealth","href":"https://vervenveda.com/Khaemenes_Academy.github.io/Health_learning/Health_is_wealth_6weeks_index.html"},{"label":"Academy Home","href":"https://vervenveda.com/Khaemenes_Academy.github.io/"}];window.VNV_TICKER.autoPopulate({label:"Workout Builder Quick Links",max:14,before:"body > :first-child",links});}</script>
-<!-- Shared Verve N Veda page header and canonical branched hamburger. -->
 <script src="https://vervenveda.com/assets/vnv-header-autopopulate.js" data-vnv-ecosystem-menu="canonical-header"></script>
 <script>VNV_HEADER.mount({title:"Workout Builder",subtitle:"Khaemenes Academy",icon:"KA",home:"https://vervenveda.com/Khaemenes_Academy.github.io/"});</script>
+<script src="https://vervenveda.com/assets/vnv-language.js" defer></script>
+<script src="https://vervenveda.com/assets/vnv-support.js" defer></script>
 <script src="https://vervenveda.com/assets/vnv-class-tools-toolbar.js?v=1.6.3" defer></script>
 <script src="https://vervenveda.com/assets/vnv-ecosystem-toolbar.js" defer></script>
 </body>
